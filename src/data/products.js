@@ -237,9 +237,10 @@ export const CONTRACTOR_SPECIALTY = newPricing ? CONTRACTOR_SPECIALTY_SEPT2026 :
 
 export const CONTRACTOR_YARD_ONLY_NOTE = 'Topsoil, mulch, and specialty stone are only sold by the yard — switch to Retail pricing above.'
 
-// Downloadable price sheet PDFs also switch on the same cutoff.
-export const RETAIL_PRICE_SHEET_PDF = newPricing ? 'RetailPriceSheet_Sept2026.pdf' : 'RetailPriceSheet.pdf'
-export const CONTRACTOR_PRICE_SHEET_PDF = newPricing ? 'ContractorPriceSheet_Sept2026.pdf' : 'ContractorPriceSheet.pdf'
+// Downloadable price sheets, written from the prices above at build time
+// (scripts/priceSheets.js). Redeploy when a dated price change takes effect.
+export const RETAIL_PRICE_SHEET_PDF = 'RetailPriceSheet.pdf'
+export const CONTRACTOR_PRICE_SHEET_PDF = 'ContractorPriceSheet.pdf'
 
 // "Starting from" teasers shown on the Home page — lowest retail/yard price in each category.
 export const HOME_PRICE_HIGHLIGHTS = {
