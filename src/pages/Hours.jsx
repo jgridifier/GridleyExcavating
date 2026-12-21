@@ -1,8 +1,7 @@
 import { motion } from 'framer-motion'
 import { ADDRESS, ADDRESS_MAP, HOURS, HOURS_TAGLINE, SEASON_ANNOUNCEMENT, PHONE, PHONE_HREF } from '../data/products'
 import { HEADER_HEIGHT } from '../components/Navbar'
-
-const base = import.meta.env.BASE_URL
+import Photo, { PhotoBackground } from '../components/Photo'
 
 function fadeUp(delay = 0) {
   return {
@@ -19,11 +18,7 @@ export default function Hours() {
 
       {/* Hero */}
       <div style={{ position: 'relative', height: 300, overflow: 'hidden', display: 'flex', alignItems: 'center' }}>
-        <div style={{
-          position: 'absolute', inset: 0,
-          backgroundImage: `url(${base}images/IMG_1386.jpg)`,
-          backgroundSize: 'cover', backgroundPosition: 'center 30%',
-        }} />
+        <PhotoBackground file="IMG_1386.jpg" position="center 30%" loading="eager" fetchPriority="high" />
         <div style={{
           position: 'absolute', inset: 0,
           background: 'linear-gradient(to right, rgba(0,0,0,0.58) 0%, rgba(0,0,0,0.18) 70%, rgba(0,0,0,0.05) 100%)',
@@ -135,11 +130,12 @@ export default function Hours() {
             style={{ overflow: 'hidden', borderLeft: '4px solid #c8210a' }}
           >
             <div style={{ position: 'relative', height: '100%', minHeight: 300 }}>
-              <img
-                src={`${base}images/IMG_5444.jpeg`}
+              <Photo
+                file="IMG_5444.jpeg"
                 alt="Gridley Gravel sign at the yard"
                 className="hours-photo-img"
-                style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 50%', display: 'block' }}
+                sizes="(max-width: 768px) 100vw, 400px"
+                position="center 50%"
               />
               <div style={{
                 position: 'absolute', bottom: 0, left: 0, right: 0,
@@ -175,11 +171,7 @@ export default function Hours() {
       {/* Getting Here — new_5 as background */}
       <div style={{ maxWidth: 1100, margin: '24px auto 0', padding: '0 24px 80px' }}>
         <motion.div {...fadeUp()} style={{ position: 'relative', overflow: 'hidden', borderLeft: '4px solid #c8210a' }}>
-          <div style={{
-            position: 'absolute', inset: 0,
-            backgroundImage: `url(${base}images/new_5.jpg)`,
-            backgroundSize: 'cover', backgroundPosition: 'center 55%',
-          }} />
+          <PhotoBackground file="new_5.jpg" position="center 55%" />
           <div style={{ position: 'absolute', inset: 0, background: 'rgba(18,18,18,0.82)' }} />
           <div style={{
             position: 'relative', zIndex: 1,
