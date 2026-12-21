@@ -20,7 +20,11 @@ Live site: https://jgridifier.github.io/GridleyExcavating/
 | `/products/` | Products & Pricing — gravel, topsoil, mulch, delivery charges |
 | `/hours/` | Hours & Location — hours, address, map embed |
 
-To add a page, add its route in `src/App.jsx` and its address in `src/routes.js`. The build then writes an HTML file for it. Old `/#/products` style links redirect to the matching page (see `index.html`).
+To add a page, add its route in `src/App.jsx` and its address, title and description in `src/routes.js`. The build then writes an HTML file and a sitemap entry for it. Old `/#/products` style links redirect to the matching page (see `index.html`).
+
+## Search
+
+`src/head.js` writes each page's title, description, canonical address, link preview tags and schema.org business data. The phone, address and hours in it come from `src/data/products.js`. `robots.txt` is in `public/`.
 
 ## Dev
 
