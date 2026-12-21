@@ -6,6 +6,7 @@ import Home from './pages/Home'
 import Products from './pages/Products'
 import Hours from './pages/Hours'
 import NotFound from './pages/NotFound'
+import { useHead } from './head'
 
 const pageVariants = {
   initial: { opacity: 0, y: 16 },
@@ -26,6 +27,7 @@ function PageWrapper({ children }) {
 
 export default function App() {
   const location = useLocation()
+  useHead(location.pathname)
 
   return (
     <div style={{ background: '#161616', minHeight: '100vh' }}>

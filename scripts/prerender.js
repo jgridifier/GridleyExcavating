@@ -8,21 +8,34 @@ import { createServer } from 'vite'
 const dist = path.join(import.meta.dirname, '../dist')
 const template = await readFile(path.join(dist, 'index.html'), 'utf8')
 const root = '<div id="root"></div>'
-if (!template.includes(root)) throw new Error(`dist/index.html has no ${root}`)
+const head = '<!--head-->'
+for (const slot of [root, head]) {
+  if (!template.includes(slot)) throw new Error(`dist/index.html has no ${slot}`)
+}
 
 const vite = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' })
 try {
   const { render } = await vite.ssrLoadModule('/src/entry-server.jsx')
-  const { ROUTES } = await vite.ssrLoadModule('/src/routes.js')
+  const { headHtml, SITE_URL } = await vite.ssrLoadModule('/src/head.js')
+  const { PAGES } = await vite.ssrLoadModule('/src/routes.js')
+  const routes = Object.keys(PAGES)
 
   // GitHub Pages serves 404.html for any address that doesn't exist.
-  const pages = [...ROUTES.map(route => [route, `${route}index.html`]), ['/404', '404.html']]
+  const pages = [...routes.map(route => [route, `${route}index.html`]), ['/404', '404.html']]
   for (const [route, file] of pages) {
     const out = path.join(dist, file)
     await mkdir(path.dirname(out), { recursive: true })
-    await writeFile(out, template.replace(root, () => `<div id="root">${render(route)}</div>`))
+    await writeFile(out, template
+      .replace(head, () => headHtml(route))
+      .replace(root, () => `<div id="root">${render(route)}</div>`))
   }
-  console.log(`prerender: ${pages.map(([, file]) => file).join(', ')}`)
+
+  await writeFile(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${routes.map(route => `  <url><loc>${SITE_URL}${route}</loc></url>`).join('\n')}
+</urlset>
+`)
+  console.log(`prerender: ${pages.map(([, file]) => file).join(', ')}, sitemap.xml`)
 } finally {
   await vite.close()
 }
