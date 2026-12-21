@@ -78,7 +78,7 @@ export default function Navbar() {
           {/* Logo */}
           <Link to="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 10 }}>
             <img
-              src={`${import.meta.env.BASE_URL}images/Logo1.png`}
+              src={`${import.meta.env.BASE_URL}images/logo-small.webp`}
               alt="Gridley Excavating logo"
               style={{ height: 60, width: 'auto', display: 'block', flexShrink: 0 }}
             />

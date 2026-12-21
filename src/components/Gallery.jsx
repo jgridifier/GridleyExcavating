@@ -1,6 +1,8 @@
 import { useState, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { GALLERY_IMAGES } from '../data/products'
+import { photoSources, photoWidth } from '../data/photoSources'
+import Photo from './Photo'
 
 function Lightbox({ images, index, onClose, onPrev, onNext }) {
   return (
@@ -35,7 +37,8 @@ function Lightbox({ images, index, onClose, onPrev, onNext }) {
       <AnimatePresence mode="wait">
         <motion.img
           key={index}
-          src={images[index].src}
+          {...photoSources(images[index].file)}
+          sizes={`min(90vw, ${photoWidth(images[index].file)}px)`}
           alt={images[index].alt}
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -108,7 +111,7 @@ export default function Gallery({ limit }) {
       }}>
         {images.map((img, i) => (
           <motion.div
-            key={img.src}
+            key={img.file}
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-60px' }}
@@ -124,15 +127,11 @@ export default function Gallery({ limit }) {
               position: 'relative',
             }}
           >
-            <img
-              src={img.src}
+            <Photo
+              file={img.file}
               alt={img.alt}
-              loading="lazy"
-              style={{
-                width: '100%', height: '100%', objectFit: 'cover',
-                transition: 'transform 0.4s ease',
-                display: 'block',
-              }}
+              sizes="(max-width: 480px) 75vw, 300px"
+              style={{ transition: 'transform 0.4s ease' }}
               onError={e => { e.currentTarget.parentElement.style.display = 'none' }}
             />
             <div style={{

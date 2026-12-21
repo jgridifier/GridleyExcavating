@@ -12,6 +12,7 @@ import {
   PHONE_HREF, PHONE,
 } from '../data/products'
 import { HEADER_HEIGHT } from '../components/Navbar'
+import Photo, { PhotoBackground } from '../components/Photo'
 
 const base = import.meta.env.BASE_URL
 
@@ -50,12 +51,7 @@ function MoodStrip({ src, alt, position = 'center' }) {
         borderLeft: '4px solid #c8210a',
       }}
     >
-      <div style={{
-        position: 'absolute', inset: 0,
-        backgroundImage: `url(${base}images/${src})`,
-        backgroundSize: 'cover',
-        backgroundPosition: position,
-      }} />
+      <PhotoBackground file={src} alt={alt} position={position} sizes="(max-width: 1200px) 100vw, 1200px" />
       <div style={{
         position: 'absolute', inset: 0,
         background: 'linear-gradient(to right, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.2) 60%, rgba(0,0,0,0.1) 100%)',
@@ -81,12 +77,7 @@ function ProductCard({ name, price, img, imgPosition = 'center 50%', index }) {
     >
       {img && (
         <div style={{ height: 140, overflow: 'hidden', flexShrink: 0 }}>
-          <img
-            src={`${base}images/${img}`}
-            alt={name}
-            loading="lazy"
-            style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: imgPosition, display: 'block' }}
-          />
+          <Photo file={img} alt={name} position={imgPosition} sizes="(max-width: 520px) 75vw, 300px" />
         </div>
       )}
       <div style={{ padding: '14px 18px', flex: 1 }}>
@@ -259,11 +250,7 @@ export default function Products() {
 
       {/* Hero banner */}
       <div style={{ position: 'relative', height: 260, overflow: 'hidden', display: 'flex', alignItems: 'center' }}>
-        <div style={{
-          position: 'absolute', inset: 0,
-          backgroundImage: `url(${base}images/IMG_1379.jpg)`,
-          backgroundSize: 'cover', backgroundPosition: 'center 48%',
-        }} />
+        <PhotoBackground file="IMG_1379.jpg" position="center 48%" loading="eager" fetchPriority="high" />
         <div style={{
           position: 'absolute', inset: 0,
           background: 'linear-gradient(to right, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.35) 100%)',

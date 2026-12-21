@@ -2,9 +2,8 @@ import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import Gallery from '../components/Gallery'
+import Photo, { PhotoBackground } from '../components/Photo'
 import { PHONE, PHONE_HREF, ADDRESS, ADDRESS_MAP, HOME_PRICE_HIGHLIGHTS, OPEN_DAYS_PER_WEEK, HOURS_SUMMARY, HERO_TAGLINE } from '../data/products'
-
-const base = import.meta.env.BASE_URL
 
 function fadeUp(delay = 0) {
   return {
@@ -69,12 +68,11 @@ export default function Home() {
           style={{
             position: 'absolute', inset: '-15%',
             y: heroY,
-            backgroundImage: `url(${base}images/IMG_1382.jpg)`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
             willChange: 'transform',
           }}
-        />
+        >
+          <Photo file="IMG_1382.jpg" sizes="130vw" loading="eager" fetchPriority="high" />
+        </motion.div>
 
         {/* Gradient overlay */}
         <div style={{
@@ -272,16 +270,12 @@ export default function Home() {
                     cursor: 'pointer',
                   }}
                 >
-                  <img
-                    src={`${base}images/${cat.img}`}
+                  <Photo
+                    file={cat.img}
                     alt={cat.title}
-                    loading="lazy"
-                    style={{
-                      width: '100%', height: '100%',
-                      objectFit: 'cover', objectPosition: cat.position,
-                      display: 'block',
-                      transition: 'transform 0.5s ease',
-                    }}
+                    sizes="(max-width: 660px) 75vw, 600px"
+                    position={cat.position}
+                    style={{ transition: 'transform 0.5s ease' }}
                     onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.04)'}
                     onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'}
                   />
@@ -366,10 +360,11 @@ export default function Home() {
             style={{ overflow: 'hidden', minHeight: 480 }}
             className="delivery-photo"
           >
-            <img
-              src={`${base}images/new_7.jpg`}
+            <Photo
+              file="new_7.jpg"
               alt="Volvo EC750EL excavator with operator for scale"
-              style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 20%', display: 'block' }}
+              sizes="(max-width: 768px) 100vw, 50vw"
+              position="center 20%"
             />
           </motion.div>
         </div>
@@ -400,12 +395,7 @@ export default function Home() {
         position: 'relative', overflow: 'hidden',
         borderTop: '1px solid #3c3c3c', padding: '80px 24px',
       }}>
-        <div style={{
-          position: 'absolute', inset: 0,
-          backgroundImage: `url(${base}images/IMG_1383.jpg)`,
-          backgroundSize: 'cover', backgroundPosition: 'center 40%',
-          opacity: 0.08,
-        }} />
+        <PhotoBackground file="IMG_1383.jpg" position="center 40%" style={{ opacity: 0.08 }} />
         <div style={{ position: 'absolute', inset: 0, background: '#1a1a1a' , opacity: 0.85 }} />
         <div style={{ position: 'relative', zIndex: 1, maxWidth: 900, margin: '0 auto', textAlign: 'center' }}>
           <motion.div {...fadeUp()}>

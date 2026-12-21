@@ -5,7 +5,10 @@
   "homepage": "https://jgridifier.github.io/GridleyExcavating",
   "type": "module",
   "scripts": {
+    "photos": "bun scripts/photos.js",
+    "predev": "bun run photos",
     "dev": "bun node_modules/vite/bin/vite.js",
+    "prebuild": "bun run photos",
     "build": "bun node_modules/vite/bin/vite.js build",
     "preview": "bun node_modules/vite/bin/vite.js preview",
     "predeploy": "bun run build",
@@ -28,6 +31,7 @@
     "eslint-plugin-react-refresh": "^0.5.2",
     "gh-pages": "^6.3.0",
     "globals": "^17.4.0",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.2.2",
     "vite": "^8.0.3"
   }

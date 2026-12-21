@@ -40,7 +40,16 @@ Deploys to the `gh-pages` branch. GitHub Pages serves from that branch at the li
 
 ## Images
 
-Product and gallery photos live in `public/images/`. Referenced at runtime via `import.meta.env.BASE_URL` so paths resolve correctly both locally and on GitHub Pages.
+Original photos live in `photos/` and are never deployed. `scripts/photos.js` makes WebP copies at five widths in `public/photos/`, and `<Photo file="IMG_1382.jpg" />` lets the browser pick the smallest one that looks sharp.
+
+To add a photo:
+
+1. Put the original (JPEG, any size) in `photos/`.
+2. Use its filename in `src/`, for example in `GALLERY_IMAGES` or a product's `img`.
+
+`bun run dev` and `bun run build` make the web copies of any new or changed photo. Run `bun run photos` to do it while the dev server is already running. The build stops with an error if `src/` names a photo that isn't in `photos/`.
+
+The logo, favicon and link-preview image are in `public/images/`.
 
 ## Data
 
