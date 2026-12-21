@@ -42,7 +42,7 @@ bun run build
 bun run deploy
 ```
 
-The built HTML holds the prices and hours as of the build date. Browsers always show the current ones, but redeploy after a dated switch in `products.js` so search engines see it too.
+The built HTML holds the prices and hours as of the build date. Browsers always show the current ones, but redeploy after a dated switch in `products.js`, because the downloadable price sheets and what search engines see are made at build time.
 
 Deploys to the `gh-pages` branch. GitHub Pages serves from that branch at the live URL above.
 

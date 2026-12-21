@@ -1,9 +1,10 @@
 // Writes one HTML file per page into dist/, with the page's content in it, so
 // every address works on GitHub Pages directly and search engines get real
-// pages. Runs after `vite build`.
+// pages. Also writes the sitemap and price sheets. Runs after `vite build`.
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { createServer } from 'vite'
+import { writePriceSheets } from './priceSheets.js'
 
 const dist = path.join(import.meta.dirname, '../dist')
 const template = await readFile(path.join(dist, 'index.html'), 'utf8')
@@ -35,7 +36,8 @@ try {
 ${routes.map(route => `  <url><loc>${SITE_URL}${route}</loc></url>`).join('\n')}
 </urlset>
 `)
-  console.log(`prerender: ${pages.map(([, file]) => file).join(', ')}, sitemap.xml`)
+  await writePriceSheets(await vite.ssrLoadModule('/src/data/products.js'), dist)
+  console.log(`prerender: ${pages.map(([, file]) => file).join(', ')}, sitemap.xml, price sheets`)
 } finally {
   await vite.close()
 }
