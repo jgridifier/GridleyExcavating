@@ -36,7 +36,7 @@ export default function Footer() {
           {/* Navigate */}
           <div>
             <h4 style={{ fontSize: 12, fontWeight: 600, color: '#aaa', letterSpacing: '2px', textTransform: 'uppercase', marginBottom: 16 }}>Navigate</h4>
-            {[{ label: 'Home', to: '/' }, { label: 'Products & Pricing', to: '/products' }, { label: 'Hours & Location', to: '/hours' }].map(l => (
+            {[{ label: 'Home', to: '/' }, { label: 'Products & Pricing', to: '/products/' }, { label: 'Hours & Location', to: '/hours/' }].map(l => (
               <Link key={l.to} to={l.to} style={{
                 display: 'block', textDecoration: 'none', fontSize: 15, color: '#aaa', marginBottom: 10,
                 transition: 'color 0.2s',

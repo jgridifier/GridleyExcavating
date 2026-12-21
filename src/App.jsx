@@ -5,6 +5,7 @@ import Footer from './components/Footer'
 import Home from './pages/Home'
 import Products from './pages/Products'
 import Hours from './pages/Hours'
+import NotFound from './pages/NotFound'
 
 const pageVariants = {
   initial: { opacity: 0, y: 16 },
@@ -13,8 +14,11 @@ const pageVariants = {
 }
 
 function PageWrapper({ children }) {
+  // 'default' is the page the visitor landed on. Its content is already in the
+  // HTML, so show it straight away and only fade in the pages they click to.
+  const landing = useLocation().key === 'default'
   return (
-    <motion.div variants={pageVariants} initial="initial" animate="animate" exit="exit">
+    <motion.div variants={pageVariants} initial={landing ? false : 'initial'} animate="animate" exit="exit">
       {children}
     </motion.div>
   )
@@ -31,6 +35,7 @@ export default function App() {
           <Route path="/" element={<PageWrapper><Home /></PageWrapper>} />
           <Route path="/products" element={<PageWrapper><Products /></PageWrapper>} />
           <Route path="/hours" element={<PageWrapper><Hours /></PageWrapper>} />
+          <Route path="*" element={<PageWrapper><NotFound /></PageWrapper>} />
         </Routes>
       </AnimatePresence>
       <Footer />

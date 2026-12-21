@@ -5,8 +5,8 @@ import { PHONE, PHONE_HREF, SEASON_ANNOUNCEMENT } from '../data/products'
 
 const navLinks = [
   { label: 'Home', to: '/' },
-  { label: 'Products', to: '/products' },
-  { label: 'Hours', to: '/hours' },
+  { label: 'Products', to: '/products/' },
+  { label: 'Hours', to: '/hours/' },
 ]
 
 export const NAV_HEIGHT = 68
@@ -15,7 +15,7 @@ export const HEADER_HEIGHT = NAV_HEIGHT + BANNER_HEIGHT
 
 function AnnouncementBanner() {
   return (
-    <Link to="/hours" style={{ display: 'block', textDecoration: 'none', background: '#c8210a' }}>
+    <Link to="/hours/" style={{ display: 'block', textDecoration: 'none', background: '#c8210a' }}>
       <div style={{
         maxWidth: 1200, margin: '0 auto', padding: '8px 24px',
         height: BANNER_HEIGHT, boxSizing: 'border-box',
@@ -40,6 +40,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const location = useLocation()
+  const path = location.pathname.replace(/\/?$/, '/')
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40)
@@ -98,7 +99,7 @@ export default function Navbar() {
           {/* Desktop nav */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }} className="hidden-mobile">
             {navLinks.map(link => {
-              const active = location.pathname === link.to
+              const active = path === link.to
               return (
                 <Link
                   key={link.to}
@@ -193,7 +194,7 @@ export default function Navbar() {
                     textDecoration: 'none',
                     fontSize: 20,
                     fontWeight: 600,
-                    color: location.pathname === link.to ? '#c8210a' : '#f0ebe3',
+                    color: path === link.to ? '#c8210a' : '#f0ebe3',
                     borderBottom: '1px solid #3c3c3c',
                     fontFamily: "'Barlow Condensed', sans-serif",
                     letterSpacing: '0.5px',
