@@ -149,7 +149,7 @@ export default function Home() {
             style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}
           >
             <Link
-              to="/products"
+              to="/products/"
               style={{
                 textDecoration: 'none',
                 padding: '14px 32px',
@@ -260,7 +260,7 @@ export default function Home() {
             gap: 16,
           }}>
             {productCategories.map((cat, i) => (
-              <Link key={cat.title} to="/products" style={{ textDecoration: 'none' }}>
+              <Link key={cat.title} to="/products/" style={{ textDecoration: 'none' }}>
                 <motion.div
                   {...fadeUp(i * 0.1)}
                   style={{
@@ -341,7 +341,7 @@ export default function Home() {
                 ))}
               </div>
               <Link
-                to="/products"
+                to="/products/"
                 style={{ textDecoration: 'none', fontSize: 14, color: '#c8210a', fontWeight: 600, transition: 'opacity 0.2s' }}
                 onMouseEnter={e => e.currentTarget.style.opacity = '0.7'}
                 onMouseLeave={e => e.currentTarget.style.opacity = '1'}

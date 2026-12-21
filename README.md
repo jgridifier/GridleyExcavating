@@ -9,7 +9,7 @@ Live site: https://jgridifier.github.io/GridleyExcavating/
 - **React 19** with Vite 8
 - **Framer Motion** for scroll animations and page transitions
 - **Tailwind CSS v4** with `@theme` directive
-- **React Router** (HashRouter for GitHub Pages compatibility)
+- **React Router** with real URLs, prerendered to one HTML file per page
 - **Bun** as package manager (installed via Homebrew)
 
 ## Pages
@@ -17,8 +17,10 @@ Live site: https://jgridifier.github.io/GridleyExcavating/
 | Route | Page |
 |---|---|
 | `/` | Home — hero, stats, product category cards, delivery section, gallery, contact strip |
-| `/products` | Products & Pricing — gravel, topsoil, mulch, delivery charges |
-| `/hours` | Hours & Location — hours, address, map embed |
+| `/products/` | Products & Pricing — gravel, topsoil, mulch, delivery charges |
+| `/hours/` | Hours & Location — hours, address, map embed |
+
+To add a page, add its route in `src/App.jsx` and its address in `src/routes.js`. The build then writes an HTML file for it. Old `/#/products` style links redirect to the matching page (see `index.html`).
 
 ## Dev
 
@@ -35,6 +37,8 @@ bun run dev
 bun run build
 bun run deploy
 ```
+
+The built HTML holds the prices and hours as of the build date. Browsers always show the current ones, but redeploy after a dated switch in `products.js` so search engines see it too.
 
 Deploys to the `gh-pages` branch. GitHub Pages serves from that branch at the live URL above.
 

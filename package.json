@@ -9,7 +9,7 @@
     "predev": "bun run photos",
     "dev": "bun node_modules/vite/bin/vite.js",
     "prebuild": "bun run photos",
-    "build": "bun node_modules/vite/bin/vite.js build",
+    "build": "bun node_modules/vite/bin/vite.js build && bun scripts/prerender.js",
     "preview": "bun node_modules/vite/bin/vite.js preview",
     "predeploy": "bun run build",
     "deploy": "bun node_modules/gh-pages/bin/gh-pages.js -d dist"

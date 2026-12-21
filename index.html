@@ -10,6 +10,15 @@
     <meta property="og:image" content="https://gridleyexcavatingllc.com/images/og-preview.jpg" />
     <meta property="og:url" content="https://gridleyexcavatingllc.com" />
     <meta property="og:type" content="website" />
+    <script>
+      // Addresses used to look like /#/products. Send old links to the real page.
+      function followOldLink() {
+        var page = location.hash.match(/^#\/(products|hours)?\/?$/)
+        if (page) location.replace(page[1] ? '/' + page[1] + '/' : '/')
+      }
+      followOldLink()
+      addEventListener('hashchange', followOldLink)
+    </script>
     <title>Gridley Excavating</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
